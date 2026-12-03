@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv*/
+.model-cache/
+.snapshots/
+.env
+.env.*
+.DS_Store
+*.onnx
+*.safetensors
+*.npz
+*.npy
+*.pdf
+*_partial.json

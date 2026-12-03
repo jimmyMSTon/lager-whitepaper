@@ -1,0 +1,185 @@
+{
+  "description": "Anonymized aggregate historical development benchmark on a private bilingual policy corpus. Not independently reproducible without private data, not a blind test or production result.",
+  "queries": 56,
+  "budget_chars": 2400,
+  "coarse_units": 81,
+  "fine_units": 622,
+  "methods": {
+    "legacy_hash_capped": {
+      "recall": 0.40773809523809523,
+      "hit_all": 0.39285714285714285,
+      "mean_chars": 1238.9642857142858,
+      "p50_ms": 1.62883335724473,
+      "p95_ms": 2.250541001558304
+    },
+    "legacy_neural_capped": {
+      "recall": 0.5238095238095238,
+      "hit_all": 0.5,
+      "mean_chars": 2021.9642857142858,
+      "p50_ms": 6.003228481858969,
+      "p95_ms": 7.061374839395285
+    },
+    "legacy_neural_relaxed": {
+      "recall": 0.5773809523809523,
+      "hit_all": 0.5535714285714286,
+      "mean_chars": 2374.785714285714,
+      "p50_ms": 6.358770653605461,
+      "p95_ms": 7.5313332490623
+    },
+    "lager_dense": {
+      "recall": 0.9315476190476191,
+      "hit_all": 0.9107142857142857,
+      "mean_chars": 2399.4464285714284,
+      "p50_ms": 8.535041939467192,
+      "p95_ms": 10.873500257730484
+    },
+    "lager_hybrid": {
+      "recall": 0.8928571428571429,
+      "hit_all": 0.8928571428571429,
+      "mean_chars": 2399.3214285714284,
+      "p50_ms": 9.534458164125681,
+      "p95_ms": 12.076916173100471
+    },
+    "lager_aligned": {
+      "recall": 0.9315476190476191,
+      "hit_all": 0.9107142857142857,
+      "mean_chars": 2399.1964285714284,
+      "p50_ms": 9.566541528329253,
+      "p95_ms": 12.617332860827446
+    }
+  },
+  "groups": {
+    "original20": {
+      "legacy_hash_capped": {
+        "recall": 0.525,
+        "hit_all": 0.5,
+        "mean_chars": 1317.1,
+        "p50_ms": 1.5989583916962147,
+        "p95_ms": 2.014708239585161
+      },
+      "legacy_neural_capped": {
+        "recall": 0.625,
+        "hit_all": 0.6,
+        "mean_chars": 2010.55,
+        "p50_ms": 5.657625151798129,
+        "p95_ms": 6.914875004440546
+      },
+      "legacy_neural_relaxed": {
+        "recall": 0.675,
+        "hit_all": 0.65,
+        "mean_chars": 2363.1,
+        "p50_ms": 6.254291394725442,
+        "p95_ms": 7.050666958093643
+      },
+      "lager_dense": {
+        "recall": 0.8833333333333333,
+        "hit_all": 0.85,
+        "mean_chars": 2399.75,
+        "p50_ms": 7.826291490346193,
+        "p95_ms": 10.997166857123375
+      },
+      "lager_hybrid": {
+        "recall": 0.9,
+        "hit_all": 0.9,
+        "mean_chars": 2399.45,
+        "p50_ms": 8.654332952573895,
+        "p95_ms": 11.018707882612944
+      },
+      "lager_aligned": {
+        "recall": 0.8833333333333333,
+        "hit_all": 0.85,
+        "mean_chars": 2398.95,
+        "p50_ms": 8.81781312637031,
+        "p95_ms": 13.893624767661095
+      }
+    },
+    "paraphrase16": {
+      "legacy_hash_capped": {
+        "recall": 0.1875,
+        "hit_all": 0.1875,
+        "mean_chars": 828,
+        "p50_ms": 1.5103742480278015,
+        "p95_ms": 2.250541001558304
+      },
+      "legacy_neural_capped": {
+        "recall": 0.34375,
+        "hit_all": 0.3125,
+        "mean_chars": 1764.5625,
+        "p50_ms": 6.004874361678958,
+        "p95_ms": 7.636750116944313
+      },
+      "legacy_neural_relaxed": {
+        "recall": 0.46875,
+        "hit_all": 0.4375,
+        "mean_chars": 2366.1875,
+        "p50_ms": 6.372082978487015,
+        "p95_ms": 7.687167264521122
+      },
+      "lager_dense": {
+        "recall": 0.96875,
+        "hit_all": 0.9375,
+        "mean_chars": 2399.25,
+        "p50_ms": 8.465854451060295,
+        "p95_ms": 9.865167085081339
+      },
+      "lager_hybrid": {
+        "recall": 0.875,
+        "hit_all": 0.875,
+        "mean_chars": 2399.3125,
+        "p50_ms": 8.984270971268415,
+        "p95_ms": 10.908625088632107
+      },
+      "lager_aligned": {
+        "recall": 0.96875,
+        "hit_all": 0.9375,
+        "mean_chars": 2399.3125,
+        "p50_ms": 9.84339602291584,
+        "p95_ms": 12.571709230542183
+      }
+    },
+    "additional20": {
+      "legacy_hash_capped": {
+        "recall": 0.4666666666666667,
+        "hit_all": 0.45,
+        "mean_chars": 1489.6,
+        "p50_ms": 1.6454164870083332,
+        "p95_ms": 2.3172087967395782
+      },
+      "legacy_neural_capped": {
+        "recall": 0.5666666666666667,
+        "hit_all": 0.55,
+        "mean_chars": 2239.3,
+        "p50_ms": 6.345958448946476,
+        "p95_ms": 6.967749912291765
+      },
+      "legacy_neural_relaxed": {
+        "recall": 0.5666666666666667,
+        "hit_all": 0.55,
+        "mean_chars": 2393.35,
+        "p50_ms": 6.554958643391728,
+        "p95_ms": 7.438583765178919
+      },
+      "lager_dense": {
+        "recall": 0.95,
+        "hit_all": 0.95,
+        "mean_chars": 2399.3,
+        "p50_ms": 8.880625711753964,
+        "p95_ms": 11.190625373274088
+      },
+      "lager_hybrid": {
+        "recall": 0.9,
+        "hit_all": 0.9,
+        "mean_chars": 2399.2,
+        "p50_ms": 10.469020809978247,
+        "p95_ms": 12.76145875453949
+      },
+      "lager_aligned": {
+        "recall": 0.95,
+        "hit_all": 0.95,
+        "mean_chars": 2399.35,
+        "p50_ms": 9.652541484683752,
+        "p95_ms": 11.617416050285101
+      }
+    }
+  }
+}
