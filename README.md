@@ -8,7 +8,7 @@
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square)
 ![Status](https://img.shields.io/badge/status-research%20prototype-334155?style=flat-square)
 
-[R11 engineering report](docs/R11_ENGINE.zh-CN.md) · [R10 whitepaper](docs/UNIFIED_R10.zh-CN.md) · [Technical note](docs/TECHNICAL_NOTE.md) · [Comparative research report (中文 + English abstract)](docs/COMPARATIVE_RESEARCH.zh-CN.md) · [Historical aggregate results](docs/aggregate_benchmark.json)
+[R11 engineering report](docs/R11_ENGINE.zh-CN.md) · [R11 international comparison](docs/R11_COMPETITIVE_ANALYSIS.zh-CN.md) · [R11 integration & ingestion](docs/INTEGRATION_R11.zh-CN.md) · [R10 whitepaper](docs/UNIFIED_R10.zh-CN.md) · [Technical note](docs/TECHNICAL_NOTE.md) · [Comparative research report (中文 + English abstract)](docs/COMPARATIVE_RESEARCH.zh-CN.md) · [Historical aggregate results](docs/aggregate_benchmark.json)
 
 </div>
 

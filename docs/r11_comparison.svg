@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="610" viewBox="0 0 900 610" font-family="Arial,sans-serif"><rect width="900" height="610" fill="#fff"/>
+<text x="26" y="34" fill="#172b3a" font-size="19">1M synthetic records | P50 | identical evidence selection</text>
+<text x="26" y="73" fill="#172b3a" font-size="13">broad</text>
+<rect x="205" y="58" width="64.69659694382963" height="18" rx="3" fill="#64748b"/>
+<text x="279.6965969438296" y="72" fill="#172b3a" font-size="13">34.065 ms</text>
+<rect x="205" y="81" width="29.334287226291845" height="18" rx="3" fill="#087f8c"/>
+<text x="244.33428722629185" y="95" fill="#172b3a" font-size="13">15.445 ms</text>
+<text x="26" y="133" fill="#172b3a" font-size="13">mixed</text>
+<rect x="205" y="118" width="129.50342659554113" height="18" rx="3" fill="#64748b"/>
+<text x="344.5034265955411" y="132" fill="#172b3a" font-size="13">68.187 ms</text>
+<rect x="205" y="141" width="96.49981346438197" height="18" rx="3" fill="#087f8c"/>
+<text x="311.499813464382" y="155" fill="#172b3a" font-size="13">50.810 ms</text>
+<text x="26" y="193" fill="#172b3a" font-size="13">joint</text>
+<rect x="205" y="178" width="520.0" height="18" rx="3" fill="#64748b"/>
+<text x="735.0" y="192" fill="#172b3a" font-size="13">273.794 ms</text>
+<rect x="205" y="201" width="96.2589272141818" height="18" rx="3" fill="#087f8c"/>
+<text x="311.25892721418177" y="215" fill="#172b3a" font-size="13">50.683 ms</text>
+<text x="26" y="253" fill="#172b3a" font-size="13">identical_tie</text>
+<rect x="205" y="238" width="138.0079780445518" height="18" rx="3" fill="#64748b"/>
+<text x="353.0079780445518" y="252" fill="#172b3a" font-size="13">72.665 ms</text>
+<rect x="205" y="261" width="97.41746332519807" height="18" rx="3" fill="#087f8c"/>
+<text x="312.41746332519807" y="275" fill="#172b3a" font-size="13">51.293 ms</text>
+<text x="26" y="330" fill="#172b3a" font-size="19">SciFact public corpus | P95 | identical evidence selection</text>
+<text x="26" y="369" fill="#172b3a" font-size="13">BM25</text>
+<rect x="205" y="354" width="520.0" height="18" rx="3" fill="#64748b"/>
+<text x="735.0" y="368" fill="#172b3a" font-size="13">49.200 ms</text>
+<rect x="205" y="377" width="6.039897538737978" height="18" rx="3" fill="#087f8c"/>
+<text x="221.039897538738" y="391" fill="#172b3a" font-size="13">0.571 ms</text>
+<text x="26" y="429" fill="#172b3a" font-size="13">Dense</text>
+<rect x="205" y="414" width="266.64879059370224" height="18" rx="3" fill="#64748b"/>
+<text x="481.64879059370224" y="428" fill="#172b3a" font-size="13">25.229 ms</text>
+<rect x="205" y="437" width="9.890394376223192" height="18" rx="3" fill="#087f8c"/>
+<text x="224.89039437622318" y="451" fill="#172b3a" font-size="13">0.936 ms</text>
+<text x="26" y="489" fill="#172b3a" font-size="13">Hybrid</text>
+<rect x="205" y="474" width="325.97723639457666" height="18" rx="3" fill="#64748b"/>
+<text x="540.9772363945767" y="488" fill="#172b3a" font-size="13">30.843 ms</text>
+<rect x="205" y="497" width="7.983110480157211" height="18" rx="3" fill="#087f8c"/>
+<text x="222.98311048015722" y="511" fill="#172b3a" font-size="13">0.755 ms</text>
+<rect x="26" y="563" width="15" height="15" fill="#64748b"/>
+<rect x="115" y="563" width="15" height="15" fill="#087f8c"/>
+<text x="47" y="576" fill="#172b3a" font-size="13">R10</text>
+<text x="136" y="576" fill="#172b3a" font-size="13">R11</text>
+<text x="26" y="599" fill="#172b3a" font-size="12">Independent protocols; excludes encoding, network and generation. Smaller is faster.</text>
+</svg>

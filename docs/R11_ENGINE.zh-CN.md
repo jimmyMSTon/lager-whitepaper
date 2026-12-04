@@ -175,3 +175,5 @@ JSONL 示例：
 HTTP 模式由调用方显式指定 --http-port，仅监听 localhost，GET /tools，POST /query。生产身份认证、远程部署和主应用集成尚未完成。
 
 实验代码和汇总数据见 experiments/r11_*.py/json。公共数据及模型由使用者从原始来源取得；私有语料、案例、证明文件、凭据均不分发。未新增正式产品规则、隐藏候选上限、召回阈值或固定证据预算。实验参数仅用于复现。
+
+See also: [International comparison](R11_COMPETITIVE_ANALYSIS.zh-CN.md) · [Integration and knowledge ingestion](INTEGRATION_R11.zh-CN.md).
