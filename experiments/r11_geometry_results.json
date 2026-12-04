@@ -1,0 +1,51 @@
+{
+  "note": "Favorable synthetic clustered vectors, 24 distinct aligned lexical seed records; same result check; not arbitrary data distribution or real semantic retrieval.",
+  "rows": [
+    {
+      "n": 100000,
+      "mode": "clustered_mixed",
+      "r10_ms": 5.577458068728447,
+      "r11_ms": 4.983915947377682,
+      "r10_p95_ms": 6.075129145756364,
+      "r11_p95_ms": 5.187654634937644,
+      "identical": true,
+      "evidence": 22,
+      "stats": {
+        "evaluated": 25,
+        "total": 100000,
+        "eligible": 100000,
+        "prefix": 25,
+        "query_local": false,
+        "path": "native_exact",
+        "reason": "seed_budget",
+        "vectors_scored": 100000,
+        "compressed_scanned": 0,
+        "blocks_visited": 0
+      },
+      "build_s": 0.7716065002605319
+    },
+    {
+      "n": 1000000,
+      "mode": "clustered_mixed",
+      "r10_ms": 68.39812500402331,
+      "r11_ms": 48.70645795017481,
+      "r10_p95_ms": 70.8928206935525,
+      "r11_p95_ms": 56.334258988499634,
+      "identical": true,
+      "evidence": 22,
+      "stats": {
+        "evaluated": 25,
+        "total": 1000000,
+        "eligible": 1000000,
+        "prefix": 25,
+        "query_local": false,
+        "path": "native_exact",
+        "reason": "seed_budget",
+        "vectors_scored": 1000000,
+        "compressed_scanned": 0,
+        "blocks_visited": 0
+      },
+      "build_s": 8.318778457585722
+    }
+  ]
+}

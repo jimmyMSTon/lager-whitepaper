@@ -1,0 +1,37 @@
+[
+  {
+    "n": 10000,
+    "mode": "local",
+    "r10_ms": 0.14287512749433517,
+    "r11_ms": 0.14787493273615837,
+    "r10_p95_ms": 0.21993787959218025,
+    "r11_p95_ms": 0.18104189075529575,
+    "identical": true,
+    "evidence": 22,
+    "stats": {
+      "evaluated": 16,
+      "total": 10000,
+      "eligible": 24,
+      "prefix": 16,
+      "query_local": true
+    }
+  },
+  {
+    "n": 10000,
+    "mode": "broad",
+    "r10_ms": 0.4837499000132084,
+    "r11_ms": 0.18970901146531105,
+    "r10_p95_ms": 0.7575210183858871,
+    "r11_p95_ms": 0.32131257466971874,
+    "identical": true,
+    "evidence": 52,
+    "stats": {
+      "evaluated": 52,
+      "total": 10000,
+      "eligible": 9976,
+      "prefix": 52,
+      "query_local": false,
+      "path": "native_uniform"
+    }
+  }
+]

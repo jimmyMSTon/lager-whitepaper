@@ -1,0 +1,53 @@
+{
+  "note": "Explicit favorable synthetic 128-cluster geometry and 24 distinct lexical seed nodes, uniform serialized evidence cost; budget chosen for 20 equal-cost records. Not a general complexity or production result.",
+  "rows": [
+    {
+      "n": 100000,
+      "mode": "uniform_clustered",
+      "r10_ms": 7.050707936286926,
+      "r11_ms": 5.05491578951478,
+      "r10_p95_ms": 7.72076272405684,
+      "r11_p95_ms": 5.926929693669081,
+      "identical": true,
+      "evidence": 20,
+      "stats": {
+        "evaluated": 20,
+        "total": 100000,
+        "eligible": 24,
+        "prefix": 20,
+        "query_local": true,
+        "path": "progressive",
+        "vectors_scored": 48,
+        "compressed_scanned": 74228,
+        "blocks_visited": 499,
+        "spatial_pruned": 25772,
+        "reference_margin": 0.0001850128173828125
+      },
+      "budget": 1281
+    },
+    {
+      "n": 1000000,
+      "mode": "uniform_clustered",
+      "r10_ms": 61.97866704314947,
+      "r11_ms": 28.78312487155199,
+      "r10_p95_ms": 65.74781280942261,
+      "r11_p95_ms": 30.03157046623528,
+      "identical": true,
+      "evidence": 20,
+      "stats": {
+        "evaluated": 20,
+        "total": 1000000,
+        "eligible": 24,
+        "prefix": 20,
+        "query_local": true,
+        "path": "progressive",
+        "vectors_scored": 48,
+        "compressed_scanned": 238763,
+        "blocks_visited": 2257,
+        "spatial_pruned": 761237,
+        "reference_margin": 0.0001850128173828125
+      },
+      "budget": 1281
+    }
+  ]
+}

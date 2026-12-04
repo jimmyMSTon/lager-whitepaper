@@ -1,0 +1,151 @@
+{
+  "dataset": "BEIR SciFact official test",
+  "records": 5183,
+  "queries": 300,
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "note": "Identical 8000-character serialized evidence budget; budgeted nDCG10 is not standard unrestricted BEIR leaderboard nDCG@10. Encoder excluded. Top-20 is separate component experiment. Sequential timed queries.",
+  "evidence_rows": [
+    {
+      "mode": "BM25/R10",
+      "queries": 300,
+      "budget": 8000,
+      "recall": 0.7217777777777777,
+      "hit_all": 0.6966666666666667,
+      "budgeted_ndcg10": 0.6372396348996389,
+      "p50_ms": 0.6427715998142958,
+      "p95_ms": 49.20038571581245,
+      "mean_evidence_chars": 7894.746666666667,
+      "mean_vectors_scored": 0,
+      "paths": {
+        "r10": 300
+      }
+    },
+    {
+      "mode": "BM25/R11",
+      "queries": 300,
+      "budget": 8000,
+      "recall": 0.7217777777777777,
+      "hit_all": 0.6966666666666667,
+      "budgeted_ndcg10": 0.6372396348996389,
+      "p50_ms": 0.355646014213562,
+      "p95_ms": 0.5714717088267207,
+      "mean_evidence_chars": 7894.746666666667,
+      "mean_vectors_scored": 0,
+      "paths": {
+        "native_sparse": 298,
+        "r10": 2
+      }
+    },
+    {
+      "mode": "Dense/R10",
+      "queries": 300,
+      "budget": 8000,
+      "recall": 0.5283333333333333,
+      "hit_all": 0.5066666666666667,
+      "budgeted_ndcg10": 0.45169426804673674,
+      "p50_ms": 0.6469374056905508,
+      "p95_ms": 25.229275668971255,
+      "mean_evidence_chars": 7897.933333333333,
+      "mean_vectors_scored": 5183,
+      "paths": {
+        "r10": 300
+      }
+    },
+    {
+      "mode": "Dense/R11",
+      "queries": 300,
+      "budget": 8000,
+      "recall": 0.5283333333333333,
+      "hit_all": 0.5066666666666667,
+      "budgeted_ndcg10": 0.45169426804673674,
+      "p50_ms": 0.44820806942880154,
+      "p95_ms": 0.9357908042147756,
+      "mean_evidence_chars": 7897.933333333333,
+      "mean_vectors_scored": 5183,
+      "paths": {
+        "native_exact": 300
+      }
+    },
+    {
+      "mode": "Hybrid/R10",
+      "queries": 300,
+      "budget": 8000,
+      "recall": 0.6815,
+      "hit_all": 0.66,
+      "budgeted_ndcg10": 0.5853114312726573,
+      "p50_ms": 0.8598330896347761,
+      "p95_ms": 30.842703394591823,
+      "mean_evidence_chars": 7896,
+      "mean_vectors_scored": 5183,
+      "paths": {
+        "r10": 300
+      }
+    },
+    {
+      "mode": "Hybrid/R11",
+      "queries": 300,
+      "budget": 8000,
+      "recall": 0.6815,
+      "hit_all": 0.66,
+      "budgeted_ndcg10": 0.5853114312726573,
+      "p50_ms": 0.5096874665468931,
+      "p95_ms": 0.7553309900686145,
+      "mean_evidence_chars": 7896,
+      "mean_vectors_scored": 5183,
+      "paths": {
+        "native_exact": 300
+      }
+    }
+  ],
+  "vector_rows": [
+    {
+      "method": "R10 exact score and prefix",
+      "p50_ms": 0.12777093797922134,
+      "p95_ms": 0.2888894407078624,
+      "nearest_neighbor_recall20": 1.0,
+      "queries": 300
+    },
+    {
+      "method": "R11 adaptive top-k",
+      "p50_ms": 0.06535416468977928,
+      "p95_ms": 0.13236515223979956,
+      "nearest_neighbor_recall20": 1.0,
+      "queries": 300
+    },
+    {
+      "method": "R11 forced interval top-k",
+      "p50_ms": 0.22806250490248203,
+      "p95_ms": 0.3975401166826487,
+      "nearest_neighbor_recall20": 1.0,
+      "queries": 300
+    },
+    {
+      "method": "Faiss FlatIP",
+      "p50_ms": 0.18710410222411156,
+      "p95_ms": 0.38038326893001795,
+      "nearest_neighbor_recall20": 1.0,
+      "queries": 300
+    },
+    {
+      "method": "Faiss HNSW ef=32",
+      "p50_ms": 0.04239589907228947,
+      "p95_ms": 0.07310099899768832,
+      "nearest_neighbor_recall20": 0.9708333333333333,
+      "queries": 300
+    },
+    {
+      "method": "Faiss HNSW ef=128",
+      "p50_ms": 0.13837451115250587,
+      "p95_ms": 0.23741920012980702,
+      "nearest_neighbor_recall20": 0.9988333333333334,
+      "queries": 300
+    },
+    {
+      "method": "Faiss HNSW ef=512",
+      "p50_ms": 0.5411868914961815,
+      "p95_ms": 0.7579965749755503,
+      "nearest_neighbor_recall20": 1.0,
+      "queries": 300
+    }
+  ]
+}

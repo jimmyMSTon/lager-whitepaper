@@ -1,7 +1,8 @@
 """Unified typed evidence index. No network, implicit count limit or proof claims.
 The caller chooses weights and optional evidence JSON character budget.
 """
-import json, math, re, unicodedata, heapq, hashlib
+import json, math, re, unicodedata, heapq, hashlib, sys
+from array import array
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 import numpy as np
@@ -40,15 +41,23 @@ class UnifiedIndex:
         if len(self.ids)!=len(self.pos):raise ValueError('duplicate record ID')
         self.n=len(self.ids);self.tie=np.empty(self.n,dtype=np.int64)
         self.tie[np.argsort(self.ids,kind='stable')]=np.arange(self.n)
-        self.payload=[];self.post=defaultdict(list);self.features=[];length=[]
+        self._features_compact=bool(getattr(self,'_compact_build',False))
+        pool={} if self._features_compact else None
+        self.payload=[];self.post=defaultdict(lambda:(array('q'),array('d'))) if self._features_compact else defaultdict(list);self.features=[];length=[]
         fields=('title','statement','original_text','text','section','conditions','exceptions','scope','applicable_scope','dependency_conditions','keywords','semantic_aliases','related_questions','facts','expected_reasoning','outcome','unresolved')
         output=('id','type','kind','title','statement','original_text','text','conditions','exceptions','scope','applicable_scope','dependency_conditions','dependencies','source_rule_ids','source_rules','related_rules','related_lemmas','source_references','source_review','source_role','relation_type','case_scope','is_real','facts','expected_reasoning','outcome','unresolved','notes','full_formalization','formal_verification','derivation','review_status','audit_verdict','document','section','page','revision','start','end')
         self.dep=[];self.missing=[]
         for i,r in enumerate(self.records):
             p={k:r[k] for k in output if k in r};self.payload.append(p)
             ts=Counter(tokens(' '.join(text(r.get(k)) for k in fields)))
-            self.features.append(frozenset(ts));length.append(sum(ts.values()))
-            for t,f in ts.items():self.post[t].append((i,f))
+            if self._features_compact:
+                fs=frozenset(sys.intern(t) for t in ts);self.features.append(pool.setdefault(fs,fs))
+                for t,f in ts.items():
+                    ii,ff=self.post[t];ii.append(i);ff.append(f)
+            else:
+                self.features.append(frozenset(ts))
+                for t,f in ts.items():self.post[t].append((i,f))
+            length.append(sum(ts.values()))
             # Only declared lemma edges are logical dependencies; contextual links are not.
             ds=r.get('dependencies',[]) if r.get('type')=='lemma' else []
             good=[];missing=[]
@@ -57,7 +66,9 @@ class UnifiedIndex:
                 if j is None or self.records[j].get('type') not in ('rule','lemma','fact'):missing.append(x)
                 else:good.append(j)
             self.dep.append(tuple(good));self.missing.append(tuple(missing))
-        self.post={t:(np.array([i for i,f in p],dtype=np.int64),np.array([f for i,f in p],dtype=np.float64)) for t,p in self.post.items()}
+        if self._features_compact:
+            self.post={t:(np.frombuffer(i,dtype=np.int64),np.frombuffer(f,dtype=np.float64)) for t,(i,f) in self.post.items()}
+        else:self.post={t:(np.array([i for i,f in p],dtype=np.int64),np.array([f for i,f in p],dtype=np.float64)) for t,p in self.post.items()}
         self.length=np.asarray(length,dtype=np.float64);self.avg=float(self.length.mean()) if self.n else 1.;self.avg=self.avg or 1.
         self.norm=1.2*(.25+.75*self.length/self.avg)
         self.vectors=None
@@ -191,6 +202,9 @@ class UnifiedIndex:
         p=sum(len(self.post[t][0]) for t in set(tokens(q)) if t in self.post)
         local=(self.vectors is None or not self.weights.dense) and not reference and p*math.log2(max(2,p))<self.n+len(self.parents)
         score,idf,active,upper=self._local_bounds(q,fsets) if local else self._full_bounds(q,fsets)
+        # Optional subclass executor. R10 itself retains its original algorithm.
+        if not local and not reference and hasattr(self,'_select_full_hook'):
+            return self._select_full_hook(q,budget,fsets,score,idf,active,upper)
         den=sum(idf.values()) or 1.
         vals=np.asarray([upper[int(i)] for i in active],dtype=np.float64) if local else upper[active]
         pending=set(map(int,active)) if reference else None

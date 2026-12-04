@@ -1,0 +1,18 @@
+[
+  {
+    "version": "r10",
+    "n": 100000,
+    "build_s": 1.38194162491709,
+    "rss_bytes": 839073792,
+    "peak_rss_bytes": 839188480,
+    "note": "macOS RSS after gc; includes interpreter and allocator; synthetic repeated text."
+  },
+  {
+    "version": "r11",
+    "n": 100000,
+    "build_s": 1.8198683336377144,
+    "rss_bytes": 887652352,
+    "peak_rss_bytes": 887750656,
+    "note": "macOS RSS after gc; includes interpreter and allocator; synthetic repeated text."
+  }
+]

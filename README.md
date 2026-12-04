@@ -8,7 +8,7 @@
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square)
 ![Status](https://img.shields.io/badge/status-research%20prototype-334155?style=flat-square)
 
-[R10 whitepaper](docs/UNIFIED_R10.zh-CN.md) · [Technical note](docs/TECHNICAL_NOTE.md) · [Comparative research report (中文 + English abstract)](docs/COMPARATIVE_RESEARCH.zh-CN.md) · [Historical aggregate results](docs/aggregate_benchmark.json)
+[R11 engineering report](docs/R11_ENGINE.zh-CN.md) · [R10 whitepaper](docs/UNIFIED_R10.zh-CN.md) · [Technical note](docs/TECHNICAL_NOTE.md) · [Comparative research report (中文 + English abstract)](docs/COMPARATIVE_RESEARCH.zh-CN.md) · [Historical aggregate results](docs/aggregate_benchmark.json)
 
 </div>
 
@@ -69,10 +69,22 @@ The [comparative research report](docs/COMPARATIVE_RESEARCH.zh-CN.md) analyzes c
 
 The local query touches a fixed relevant region, not the whole corpus. The exact mixed path still scans all vectors. Synthetic local timings exclude model inference, network and generation; selected results match the corresponding full-sort references.
 
+## R11 engineering implementation
+
+[Architecture, mathematics, public benchmark and limitations](docs/R11_ENGINE.zh-CN.md).
+
+R11 adds an independently runnable model-agnostic evidence service, C11 native interval / heap / posting / CSR kernels, projected spatial bounds, feasibility-pruned evidence selection, incremental context, content-addressed persistent vector indexes and embedding reuse. R10 remains the exact objective reference. The implementation is a development candidate, not a claim of world-frontier performance or universal non-regression.
+
+```bash
+python native/build_r11.py
+python r11_service.py examples/unified_sample.jsonl --weights 0 1 0 0 --view concise --query "weekday equipment return"
+```
+
 ## Components
 
 | Module | Purpose |
 |---|---|
+| lager_r11.py, native/r11.c, r11_service.py | Progressive native evidence engine and LLM tools |
 | unified.py, unified_service.py | Typed evidence index, shared closure costs, local propagation and JSONL service |
 | scalable_dense.py, bounded_index.py, ann_index.py | Adaptive exact ranking, optional bounded search and ANN |
 | engine.py | BM25, exact cosine, RRF, evidence coverage, dependency closure |

@@ -14,3 +14,12 @@ __pycache__/
 *_partial.json
 
 .unified-cache/
+
+# Generated native libraries and local knowledge caches
+*.dylib
+*.so
+*.dll
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+.r11-cache/
