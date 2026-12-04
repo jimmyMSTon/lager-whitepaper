@@ -1,0 +1,58 @@
+{
+  "kind": "constructed structural witnesses; not empirical retrieval performance",
+  "same_source_cap": {
+    "required": 3,
+    "cap": 2,
+    "legacy_recall": 0.6666666666666666,
+    "legacy_hit_all": false
+  },
+  "declared_closure": {
+    "selected": [
+      "L2"
+    ],
+    "source_ids": [
+      "R1",
+      "R2",
+      "R3"
+    ],
+    "hit_all": true
+  },
+  "facet_coverage": {
+    "plain_selected": [
+      "A",
+      "B"
+    ],
+    "plain_coverage": 0.5,
+    "facet_selected": [
+      "A",
+      "C"
+    ],
+    "facet_coverage": 1.0
+  },
+  "budget_counterexample": [
+    {
+      "budget": 4,
+      "greedy": 2,
+      "optimum": 4,
+      "ratio": 0.5
+    },
+    {
+      "budget": 16,
+      "greedy": 2,
+      "optimum": 16,
+      "ratio": 0.125
+    },
+    {
+      "budget": 64,
+      "greedy": 2,
+      "optimum": 64,
+      "ratio": 0.03125
+    },
+    {
+      "budget": 256,
+      "greedy": 2,
+      "optimum": 256,
+      "ratio": 0.0078125
+    }
+  ]
+}

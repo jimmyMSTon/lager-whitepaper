@@ -8,7 +8,7 @@
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square)
 ![Status](https://img.shields.io/badge/status-research%20prototype-334155?style=flat-square)
 
-[Technical note](docs/TECHNICAL_NOTE.md) · [Historical aggregate results](docs/aggregate_benchmark.json)
+[Technical note](docs/TECHNICAL_NOTE.md) · [Comparative research report (中文 + English abstract)](docs/COMPARATIVE_RESEARCH.zh-CN.md) · [Historical aggregate results](docs/aggregate_benchmark.json)
 
 </div>
 
@@ -48,6 +48,10 @@ Experimental modules are alternatives, not a fixed production pipeline. Dependen
 | LAGER aligned | 93.15% | 91.07% | 9.57 ms |
 
 Anonymized aggregate historical results on a private bilingual policy corpus: 56 authored development queries, common 2,400-character experimental budget. Neural methods share an encoder but differ in segmentation and contextual inputs. No corpus or item-level data is distributed, so these historical numbers cannot be independently reproduced here. Not a blind test, production timing or SOTA claim.
+
+## Comparative research
+
+The [comparative research report](docs/COMPARATIVE_RESEARCH.zh-CN.md) analyzes conditional evidence-coverage guarantees, counterexamples, computational complexity, historical baselines and representative international retrieval research through 2026. It includes [reproducible synthetic structural witnesses](experiments/theory_witnesses.py), not a public benchmark leaderboard.
 
 ## Components
 
