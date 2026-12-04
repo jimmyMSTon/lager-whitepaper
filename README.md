@@ -53,10 +53,15 @@ Anonymized aggregate historical results on a private bilingual policy corpus: 56
 
 The [comparative research report](docs/COMPARATIVE_RESEARCH.zh-CN.md) analyzes conditional evidence-coverage guarantees, counterexamples, computational complexity, historical baselines and representative international retrieval research through 2026. It includes [reproducible synthetic structural witnesses](experiments/theory_witnesses.py), not a public benchmark leaderboard.
 
+## R9 scalability research
+
+[Implementation and benchmark report (中文)](docs/SCALABILITY_R9.zh-CN.md). The exact dense serving path now uses adaptive budget-aware selection rather than full Python sorting. On one million synthetic 384-dimensional vectors, median scoring/selection fell from 1,087.80 ms to 53.89 ms with identical selected results. Explicit bounded and ANN modes are available; neither their performance nor recall is universal. Historical real-corpus regression preserved all evidence on 336 calls. See the report for limitations, including the negative high-dimensional HNSW results.
+
 ## Components
 
 | Module | Purpose |
 |---|---|
+| scalable_dense.py, bounded_index.py, ann_index.py | Adaptive exact ranking, optional bounded search and ANN |
 | engine.py | BM25, exact cosine, RRF, evidence coverage, dependency closure |
 | concept_graph.py | Concept-based retrieval |
 | structural.py | Canonical source spans and multi-resolution retrieval |

@@ -1,0 +1,59 @@
+{
+  "N": 100000,
+  "d": 384,
+  "queries": 32,
+  "distribution": "isotropic synthetic random vectors",
+  "build_seconds": 31.349996750243008,
+  "exact_p50_ms": 5.216145655140281,
+  "rows": [
+    {
+      "config": {
+        "neighbors": 32,
+        "construction_effort": 100,
+        "query_effort": 128,
+        "initial_candidates": 64
+      },
+      "ann_p50_ms": 1.3693540822714567,
+      "nearest_neighbor_recall": 0.271875,
+      "all_neighbors_recovered": 0,
+      "median_candidates": 64.0
+    },
+    {
+      "config": {
+        "neighbors": 32,
+        "construction_effort": 100,
+        "query_effort": 512,
+        "initial_candidates": 64
+      },
+      "ann_p50_ms": 4.13739588111639,
+      "nearest_neighbor_recall": 0.6234375,
+      "all_neighbors_recovered": 0,
+      "median_candidates": 64.0
+    },
+    {
+      "config": {
+        "neighbors": 32,
+        "construction_effort": 100,
+        "query_effort": 2048,
+        "initial_candidates": 64
+      },
+      "ann_p50_ms": 13.430729508399963,
+      "nearest_neighbor_recall": 0.9578125,
+      "all_neighbors_recovered": 0.4375,
+      "median_candidates": 64.0
+    },
+    {
+      "config": {
+        "neighbors": 32,
+        "construction_effort": 100,
+        "query_effort": 8192,
+        "initial_candidates": 64
+      },
+      "ann_p50_ms": 68.0568334646523,
+      "nearest_neighbor_recall": 0.9984375,
+      "all_neighbors_recovered": 0.96875,
+      "median_candidates": 64.0
+    }
+  ],
+  "note": "Vector nearest-neighbor recall, not semantic evidence recall. No encoder or serving overhead."
+}

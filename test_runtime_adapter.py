@@ -29,3 +29,14 @@ class TestReuse(unittest.IsolatedAsyncioTestCase):
   for _ in range(2):
    with self.assertRaises(ValueError):await c.search("q","r","o",work)
   self.assertEqual(len(calls),2)
+
+class TestIndexedAnchors(unittest.TestCase):
+ def test_random_intersections(self):
+  import random
+  r=random.Random(11);body="x"*1000
+  chunks=tuple((str(i),x:=r.randrange(1000),min(1000,x+r.randrange(1,200))) for i in range(500))
+  doc=SourceDocument("D","s",body,"r",chunks)
+  for _ in range(200):
+   a=r.randrange(999);b=r.randrange(a+1,1001)
+   expected=[i for x,y,i in sorted((max(a,x),min(b,y),i) for i,x,y in chunks if max(a,x)<min(b,y))]
+   self.assertEqual(evidence_anchor(Node("n",body[a:b],"s",a,b),doc)["chunk_ids"],expected)
