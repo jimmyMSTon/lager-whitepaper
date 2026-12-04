@@ -1,5 +1,7 @@
 # LAGER：证据检索架构的理论分析与国际方法比较
 
+> 本文为历史版本分析。当前统一检索及最新规模实验见 [R10 白皮书](UNIFIED_R10.zh-CN.md)；旧版实现局限不能直接视为 R10 状态。
+
 **Logic-Aware Graph Evidence Retrieval: theoretical capabilities, limitations and comparative study**
 
 2026-12-04 · 技术研究报告 · v1.0 · 公开研究版

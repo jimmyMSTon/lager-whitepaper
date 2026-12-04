@@ -1,5 +1,7 @@
 # LAGER technical note
 
+For the latest unified implementation and scaling analysis, see the [R10 whitepaper](UNIFIED_R10.zh-CN.md). Earlier modules described below remain available.
+
 ## Motivation
 
 A relevant passage may omit conditions, exceptions or supporting evidence. LAGER studies source-grounded retrieval with explicit provenance and separately measurable ranking signals.
@@ -18,7 +20,7 @@ Given an explicit dependency graph, the original-source closure of a rule is its
 
 ## Serving
 
-Source anchors map canonical spans to intersecting host chunk IDs. Synthetic fixtures do not establish live database compatibility. Request-local reuse keys include source version, options and identical query; concurrent identical requests can share computation. Failed work is not cached. Current serving handles original source units; derived-knowledge ingestion and integration are separate prototypes.
+Source anchors map canonical spans to intersecting host chunk IDs. Synthetic fixtures do not establish live database compatibility. Request-local reuse keys include source version, options and identical query; concurrent identical requests can share computation. Failed work is not cached. The earlier serving adapter handles original source units. R10 integrates passages and typed knowledge via KnowledgeService, with explicit dependency closure and shared evidence costs.
 
 ## Evaluation and limitations
 

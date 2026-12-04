@@ -1,0 +1,57 @@
+{
+  "note": "Private historical source-only development benchmark. Same pretrained encoder and cached vectors; common 8000-character serialized evidence budget. Not comparable to previous 2400 raw-character metric; no production or blind evaluation.",
+  "rows": [
+    {
+      "mode": "dense_detailed",
+      "questions": 56,
+      "json_budget": 8000,
+      "macro_recall": 0.8988095238095238,
+      "hit_all": 0.8571428571428571,
+      "p50_ms": 4.824229050427675,
+      "p95_ms": 6.569332908838987,
+      "mean_quote_chars": 1290.2857142857142,
+      "mean_evaluations": 14.357142857142858,
+      "build_ms": 60.15345919877291,
+      "exact_reference_matches": 56
+    },
+    {
+      "mode": "hybrid_detailed",
+      "questions": 56,
+      "json_budget": 8000,
+      "macro_recall": 0.9226190476190477,
+      "hit_all": 0.8928571428571429,
+      "p50_ms": 4.797270987182856,
+      "p95_ms": 6.35137502104044,
+      "mean_quote_chars": 1278.0892857142858,
+      "mean_evaluations": 14.821428571428571,
+      "build_ms": 64.05087513849139,
+      "exact_reference_matches": 56
+    },
+    {
+      "mode": "hybrid_concise",
+      "questions": 56,
+      "json_budget": 8000,
+      "macro_recall": 0.9315476190476191,
+      "hit_all": 0.9107142857142857,
+      "p50_ms": 4.838083637878299,
+      "p95_ms": 5.6050000712275505,
+      "mean_quote_chars": 1515.767857142857,
+      "mean_evaluations": 15.964285714285714,
+      "build_ms": 64.1871253028512,
+      "exact_reference_matches": 56
+    },
+    {
+      "mode": "coverage_concise",
+      "questions": 56,
+      "json_budget": 8000,
+      "macro_recall": 0.9315476190476191,
+      "hit_all": 0.9107142857142857,
+      "p50_ms": 4.807228920981288,
+      "p95_ms": 5.732583347707987,
+      "mean_quote_chars": 1520.4285714285713,
+      "mean_evaluations": 20.428571428571427,
+      "build_ms": 68.76241602003574,
+      "exact_reference_matches": 56
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{"id":"R1","type":"rule","statement":"Borrowed equipment must be returned before closing.","conditions":["equipment is borrowed"],"source_references":[{"document":"Fictional laboratory guide","section":"Equipment","original_text":"Borrowed equipment must be returned before closing."}]}
+{"id":"R2","type":"rule","statement":"Closing time on weekdays is 18:00.","source_references":[{"document":"Fictional laboratory guide","section":"Hours","original_text":"Closing time on weekdays is 18:00."}]}
+{"id":"L1","type":"lemma","statement":"Equipment borrowed on a weekday must be returned before 18:00.","dependencies":["R1","R2"],"conditions":["weekday","equipment is borrowed"]}
+{"id":"F1","type":"fact","statement":"The fictional laboratory has an optical bench."}
+{"id":"C1","type":"hypothetical_case","statement":"A fictional visitor returns equipment at 17:45 on a weekday.","is_real":false,"related_rules":["R1","R2"]}

@@ -3,12 +3,12 @@
 # LAGER
 ### Logic-Aware Graph Evidence Retrieval
 
-**Modular, source-grounded retrieval for structured knowledge**
+**Unified, closure-aware, source-grounded evidence retrieval**
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square)
 ![Status](https://img.shields.io/badge/status-research%20prototype-334155?style=flat-square)
 
-[Technical note](docs/TECHNICAL_NOTE.md) · [Comparative research report (中文 + English abstract)](docs/COMPARATIVE_RESEARCH.zh-CN.md) · [Historical aggregate results](docs/aggregate_benchmark.json)
+[R10 whitepaper](docs/UNIFIED_R10.zh-CN.md) · [Technical note](docs/TECHNICAL_NOTE.md) · [Comparative research report (中文 + English abstract)](docs/COMPARATIVE_RESEARCH.zh-CN.md) · [Historical aggregate results](docs/aggregate_benchmark.json)
 
 </div>
 
@@ -34,7 +34,7 @@ flowchart TB
   J --> K["Evidence bundle"]
 ```
 
-Experimental modules are alternatives, not a fixed production pipeline. Dependency closure is implemented separately from the current serving adapter. Relationship edges and scores do not establish logical entailment.
+R10 provides a unified typed-record service with dependency closure, shared evidence cost, query-local propagation and lazy selection. Earlier serving interfaces remain available. Relationship edges and scores do not establish logical entailment.
 
 ## Historical development comparison
 
@@ -57,10 +57,23 @@ The [comparative research report](docs/COMPARATIVE_RESEARCH.zh-CN.md) analyzes c
 
 [Implementation and benchmark report (中文)](docs/SCALABILITY_R9.zh-CN.md). The exact dense serving path now uses adaptive budget-aware selection rather than full Python sorting. On one million synthetic 384-dimensional vectors, median scoring/selection fell from 1,087.80 ms to 53.89 ms with identical selected results. Explicit bounded and ANN modes are available; neither their performance nor recall is universal. Historical real-corpus regression preserved all evidence on 336 calls. See the report for limitations, including the negative high-dimensional HNSW results.
 
+## R10 unified engine and scalability
+
+[Architecture, mathematical analysis and measured scaling](docs/UNIFIED_R10.zh-CN.md).
+
+| Synthetic records | Selective lexical | Broad lexical | Exact mixed |
+|---:|---:|---:|---:|
+| 10,000 | 0.197 ms | 0.433 ms | 0.764 ms |
+| 100,000 | 0.211 ms | 2.545 ms | 6.061 ms |
+| 1,000,000 | 0.139 ms | 32.340 ms | 63.897 ms |
+
+The local query touches a fixed relevant region, not the whole corpus. The exact mixed path still scans all vectors. Synthetic local timings exclude model inference, network and generation; selected results match the corresponding full-sort references.
+
 ## Components
 
 | Module | Purpose |
 |---|---|
+| unified.py, unified_service.py | Typed evidence index, shared closure costs, local propagation and JSONL service |
 | scalable_dense.py, bounded_index.py, ann_index.py | Adaptive exact ranking, optional bounded search and ANN |
 | engine.py | BM25, exact cosine, RRF, evidence coverage, dependency closure |
 | concept_graph.py | Concept-based retrieval |
@@ -79,8 +92,9 @@ source .venv/bin/activate
 pip install -r requirements.txt
 python -m unittest -q
 python demo_synthetic.py
+python unified_service.py examples/unified_sample.jsonl --weights 0 1 0 0 --view concise --query "weekday equipment return"
 ```
 
 The demo uses invented generic policy sentences. No real source corpus, cases, queries, organization identifiers, deployment configuration, model weights or credentials are provided.
 
-Research prototype. No production thresholds, budget limits or release gates are implied by experiments.
+Runnable research engine, not a deployed production service. No production thresholds, budget limits or release gates are implied by experiments.

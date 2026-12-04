@@ -12,3 +12,5 @@ __pycache__/
 *.npy
 *.pdf
 *_partial.json
+
+.unified-cache/
